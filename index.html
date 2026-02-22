@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Planificación Académica - 1Q y 2Q</title>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>📚 Planificación Académica</h1>
+<div class="quarter-selector">
+<button class="quarter-btn active" data-quarter="1Q">Primer Cuatrimestre</button>
+<button class="quarter-btn" data-quarter="2Q">Segundo Cuatrimestre</button>
+</div>
+</header>
+<main>
+<!-- Sección de Horarios -->
+<section class="schedule-section">
+<h2>📅 Horarios Diarios</h2>
+<div class="schedule-tabs">
+<button class="tab-btn active" data-tab="sin-facu">Días sin Facultad</button>
+<button class="tab-btn" data-tab="con-facu">Días de Facultad</button>
+</div>
+<div class="schedule-content">
+<table class="schedule-table" id="schedule-table">
+<!-- Contenido generado dinámicamente -->
+</table>
+</div>
+</section>
+<!-- Sección de Calendario Semanal -->
+<section class="weekly-section">
+<h2>📊 Calendario Semanal</h2>
+<div class="weekly-content">
+<table class="weekly-table" id="weekly-table">
+<!-- Contenido generado dinámicamente -->
+</table>
+</div>
+</section>
+<!-- Sección de Seguimiento -->
+<section class="tracking-section">
+<h2>📋 Tabla de Seguimiento</h2>
+<div class="controls">
+<div class="subject-filter">
+<label>Materia:</label>
+<select id="subject-filter">
+<option value="all">Todas las materias</option>
+</select>
+</div>
+<div class="week-filter">
+<label>Semana:</label>
+<input id="week-filter" max="50" min="1" placeholder="Filtrar por semana" type="number"/>
+</div>
+<button class="btn-primary" id="add-row-btn">➕ Agregar Fila</button>
+<button class="btn-secondary" id="export-btn">💾 Exportar Datos</button>
+</div>
+<div class="table-container">
+<table class="tracking-table" id="tracking-table">
+<!-- Contenido generado dinámicamente -->
+</table>
+</div>
+</section>
+<!-- Escalas de Referencia -->
+<section class="reference-section">
+<h2>📖 Escalas de Referencia</h2>
+<div class="scales-container">
+<div class="scale-card">
+<h3>Comprensión (0-3)</h3>
+<ul>
+<li><strong>0:</strong> Lo leí pero no podría explicarlo sin inventar</li>
+<li><strong>1:</strong> Puedo contar "de qué va" con agujeros grandes</li>
+<li><strong>2:</strong> Puedo reconstruir el argumento con ejemplos y términos del autor</li>
+<li><strong>3:</strong> Puedo explicarlo, compararlo con otros autores y responder preguntas de examen</li>
+</ul>
+</div>
+<div class="scale-card">
+<h3>Conocimiento del Texto (0-3)</h3>
+<ul>
+<li><strong>0:</strong> Título y autor me suenan, hasta ahí</li>
+<li><strong>1:</strong> Sé la tesis general y 2-3 conceptos</li>
+<li><strong>2:</strong> Sé estructura + conceptos + cómo argumenta</li>
+<li><strong>3:</strong> Lo tengo "a mano": ideas, relaciones internas, límites, y lo puedo usar para escribir</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+<!-- Modal para editar celdas -->
+<div class="modal" id="edit-modal">
+<div class="modal-content">
+<span class="close">×</span>
+<h3>Editar Campo</h3>
+<div class="modal-body">
+<label id="modal-label">Campo:</label>
+<input id="modal-input" placeholder="Ingrese el valor" type="text"/>
+<div class="modal-buttons">
+<button class="btn-primary" id="save-btn">Guardar</button>
+<button class="btn-secondary" id="cancel-btn">Cancelar</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Notificación -->
+<div class="notification" id="notification">
+<span id="notification-text"></span>
+</div>
+</div>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
